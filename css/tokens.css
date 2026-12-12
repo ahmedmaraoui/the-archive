@@ -1,0 +1,47 @@
+/* THE ARCHIVE: design tokens.
+   An underground facility: dark concrete, graphite metal, smoked glass,
+   deep red seals, restrained amber diagnostics, cold white scan light. */
+:root {
+  /* Colour (contrast measured against --void) */
+  --void: #0E0F10;        /* page and deepest shadow */
+  --charcoal: #17191B;    /* panels */
+  --graphite: #23272A;    /* raised surfaces */
+  --steel: #3B4146;       /* rules, outlines */
+  --bone: #ECE6DA;        /* primary text, 15.6:1 */
+  --bone-dim: #A8A296;    /* secondary text, 7.4:1 */
+  --seal: #A3202C;        /* clearance indicators, seals, primary actions (with bone text 6.6:1) */
+  --seal-bright: #E2525E; /* red used as text on dark, 5.3:1 */
+  --amber: #D8A444;       /* diagnostics, focus, 9.0:1 */
+  --scan: #DCE6EE;        /* cold scanning light */
+
+  --glass: rgba(20, 22, 24, 0.80);
+  --glass-strong: rgba(13, 14, 15, 0.94);
+  --line: rgba(236, 230, 218, 0.14);
+  --line-strong: rgba(236, 230, 218, 0.32);
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs-meta: 0.75rem;     /* 12 */
+  --fs-small: 0.875rem;   /* 14 */
+  --fs-body: 1.0625rem;   /* 17 */
+  --fs-lead: 1.25rem;     /* 20 */
+  --fs-h3: 1.5rem;        /* 24 */
+  --fs-h2: clamp(2.25rem, 1.3rem + 3.4vw, 4.25rem);
+  --fs-brand: clamp(3.25rem, 0.8rem + 11vw, 11.5rem);
+
+  /* Space (4/8 rhythm) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  --hud-h: 56px;
+  --measure: 62ch;
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion: 240ms;
+  --motion-slow: 600ms;
+  --ease-mech: cubic-bezier(0.7, 0, 0.2, 1);   /* locks and panels */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
