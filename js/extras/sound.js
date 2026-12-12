@@ -1,9 +1,7 @@
 /* THE ARCHIVE: optional soundtrack (off by default, lazy-loaded).
-   Order of preference when sound is turned on:
-   1. the YouTube video set in content.js (meta.soundtrack.youtube), played on a
-      loop in a small visible player (YouTube requires the player to be visible);
-   2. TRACK, an audio file you supply (kept local, not published);
-   3. an original dark-synth loop synthesised live with Web Audio:
+   Plays TRACK (an audio file you supply) on a loop. If TRACK is empty or the
+   file can't be played, it falls back to an original dark-synth loop
+   synthesised live with Web Audio:
    - a sub-bass drone and a detuned pad (A minor),
    - a pulsing filtered arpeggio whose filter slowly opens and closes,
    - a sparse metallic "ping", and a mechanical clunk when a level changes.
@@ -14,11 +12,6 @@
   var TRACK = "assets/audio/soundtrack.mp3";
   var TRACK_VOLUME = 0.6;
   var audio = null, trackFailed = false;
-
-  var site = (window.ARCHIVE_CONTENT && window.ARCHIVE_CONTENT.meta) || {};
-  var YT = site.soundtrack || {};
-  var YT_VOLUME = 60;                 // 0-100
-  var yt = { player: null, ready: false, failed: false, card: null, loading: null };
 
   var BPM = 96;
   var STEP = 60 / BPM / 4;            // one 16th note, in seconds
@@ -161,89 +154,17 @@
     }
   }
 
-  /* ---------- YouTube player ---------- */
-  function useYouTube() { return !!YT.youtube && !yt.failed; }
-  function lang() { return document.documentElement.lang === "fr" ? "fr" : "en"; }
-  function buildCard() {
-    var fr = lang() === "fr";
-    var card = document.createElement("aside");
-    card.className = "yt-monitor";
-    card.setAttribute("aria-label", fr ? "Lecteur de la bande-son" : "Soundtrack player");
-    card.innerHTML =
-      '<p class="yt-monitor__head"><span class="yt-monitor__dot" aria-hidden="true"></span>' +
-      (fr ? "Lecture en cours" : "Now playing") + "</p>" +
-      '<div class="yt-monitor__screen"><div id="yt-soundtrack"></div></div>' +
-      '<p class="yt-monitor__title"></p><p class="yt-monitor__artist"></p>';
-    card.querySelector(".yt-monitor__title").textContent = YT.title || "";
-    card.querySelector(".yt-monitor__artist").textContent = YT.artist || "";
-    document.body.appendChild(card);
-    return card;
-  }
-  function loadApi() {
-    if (window.YT && window.YT.Player) return Promise.resolve();
-    if (yt.loading) return yt.loading;
-    yt.loading = new Promise(function (resolve, reject) {
-      var prev = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = function () { if (prev) prev(); resolve(); };
-      var s = document.createElement("script");
-      s.src = "https://www.youtube.com/iframe_api";
-      s.onerror = reject;
-      document.head.appendChild(s);
-      setTimeout(function () { reject(new Error("timeout")); }, 10000);
-    });
-    return yt.loading;
-  }
-  function ytFail() {
-    yt.failed = true;
-    if (yt.card) yt.card.hidden = true;
-    if (api.enabled) { if (useTrack()) startTrack(); else startSynth(); }
-  }
-  function startYouTube() {
-    if (!yt.card) yt.card = buildCard();
-    yt.card.hidden = false;
-    if (yt.player) {
-      if (yt.ready) { yt.player.setVolume(YT_VOLUME); yt.player.playVideo(); }
-      return;
-    }
-    loadApi().then(function () {
-      if (yt.player) return;
-      yt.player = new window.YT.Player("yt-soundtrack", {
-        host: "https://www.youtube-nocookie.com",
-        width: "100%", height: "100%",
-        videoId: YT.youtube,
-        playerVars: { autoplay: 1, loop: 1, playlist: YT.youtube, controls: 1, rel: 0, playsinline: 1, modestbranding: 1 },
-        events: {
-          onReady: function (e) {
-            yt.ready = true;
-            e.target.setVolume(YT_VOLUME);
-            if (api.enabled) e.target.playVideo(); else e.target.pauseVideo();
-          },
-          onStateChange: function (e) {
-            // Loop: restart when the video ends.
-            if (e.data === 0 && api.enabled) { e.target.seekTo(0); e.target.playVideo(); }
-          },
-          onError: ytFail
-        }
-      });
-    }).catch(ytFail);
-  }
-  function stopYouTube() {
-    if (yt.player && yt.ready) yt.player.pauseVideo();
-    if (yt.card) yt.card.hidden = true;
-  }
-
   api.enable = function () {
     if (!ctx && !setup()) return false;
     ctx.resume();
     api.enabled = true;
     master.gain.cancelScheduledValues(ctx.currentTime);
     master.gain.setTargetAtTime(0.8, ctx.currentTime, 0.6);
-    if (useYouTube()) startYouTube(); else if (useTrack()) startTrack(); else startSynth();
+    if (useTrack()) startTrack(); else startSynth();
     return true;
   };
   api.disable = function () {
     api.enabled = false;
-    stopYouTube();
     if (audio) fadeTo(0, 500, function () { if (!api.enabled && audio) audio.pause(); });
     if (!ctx) return;
     master.gain.cancelScheduledValues(ctx.currentTime);

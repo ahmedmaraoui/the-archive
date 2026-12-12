@@ -318,6 +318,7 @@
       '<p class="overview__tag">' + esc(t(c.meta.tagline)) + "</p>" +
       '<p class="overview__links"><a href="#chamber">' + esc(u("backToTop")) + "</a></p>" +
       meta([esc(u("caseNo")) + " " + esc(c.meta.formId), esc(c.meta.released)]) +
+      '<p class="overview__credit">' + esc(u("developedBy")) + "</p>" +
       "</footer>";
   }
 

@@ -20,15 +20,7 @@ window.ARCHIVE_CONTENT = {
     coords: "34.74° N, 10.76° E",
     // Date printed on the "declassified" stamps. Change it whenever you like.
     released: "2026-12-12",
-    siteUrl: "https://ahmedmaraoui.github.io/the-archive/",
-    // Soundtrack: an official YouTube upload, played in a small embedded player
-    // when a visitor turns sound on. Set youtube to "" to use assets/audio/soundtrack.mp3
-    // (if present) or the built-in synth loop instead.
-    soundtrack: {
-      youtube: "ef_WrLc5I2Y",          // Mac Quayle - Topic: "1.0_1-hellofriend.wav"
-      title: "1.0_1-hellofriend.wav",
-      artist: "Mac Quayle, Mr. Robot, Vol. 1"
-    },
+    siteUrl: "https://ahmedmaraoui.github.io/the-archive/", // e.g. https://ahmedmaraoui.github.io/the-archive/
     tagline: {
       en: "Every system has a story. Every operation leaves a trace.",
       fr: "Chaque système a une histoire. Chaque opération laisse une trace."
@@ -118,6 +110,7 @@ window.ARCHIVE_CONTENT = {
     lEmail: { en: "Email", fr: "E-mail" },
     endOfRecord: { en: "End of known record.", fr: "Fin du dossier connu." },
     backToTop: { en: "Return to the surface", fr: "Remonter à la surface" },
+    developedBy: { en: "Developed by Ahmed Maraoui", fr: "Développé par Ahmed Maraoui" },
     // CabinGuard simulation
     simTitle: { en: "Intercept: how SecOC stops a forged frame", fr: "Interception : comment SecOC bloque une trame falsifiée" },
     simNote: {
