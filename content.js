@@ -20,7 +20,15 @@ window.ARCHIVE_CONTENT = {
     coords: "34.74° N, 10.76° E",
     // Date printed on the "declassified" stamps. Change it whenever you like.
     released: "2026-12-12",
-    siteUrl: "https://ahmedmaraoui.github.io/the-archive/", // e.g. https://ahmedmaraoui.github.io/the-archive/
+    siteUrl: "https://ahmedmaraoui.github.io/the-archive/",
+    // Soundtrack: an official YouTube upload, played in a small embedded player
+    // when a visitor turns sound on. Set youtube to "" to use assets/audio/soundtrack.mp3
+    // (if present) or the built-in synth loop instead.
+    soundtrack: {
+      youtube: "ef_WrLc5I2Y",          // Mac Quayle - Topic: "1.0_1-hellofriend.wav"
+      title: "1.0_1-hellofriend.wav",
+      artist: "Mac Quayle, Mr. Robot, Vol. 1"
+    },
     tagline: {
       en: "Every system has a story. Every operation leaves a trace.",
       fr: "Chaque système a une histoire. Chaque opération laisse une trace."
